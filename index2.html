@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      8-Week Placement Preparation Roadmap — Engineering Student Guide
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --ink: #0f0e0d;
+        --ink-soft: #3a3835;
+        --ink-muted: #7a7570;
+        --paper: #faf8f4;
+        --paper-warm: #f3f0e8;
+        --paper-card: #ffffff;
+        --accent: #c84b2f;
+        --accent-light: #f5ede9;
+        --accent-dark: #8c2e18;
+        --gold: #b8862a;
+        --gold-light: #f7f0e0;
+        --teal: #1a6b5a;
+        --teal-light: #e3f0ec;
+        --blue: #1e4d8c;
+        --blue-light: #e4ecf7;
+        --border: rgba(15, 14, 13, 0.1);
+        --border-strong: rgba(15, 14, 13, 0.18);
+        --radius: 4px;
+        --radius-lg: 10px;
+        --serif: "DM Serif Display", Georgia, serif;
+        --sans: "DM Sans", system-ui, sans-serif;
+      }
+
+      html {
+        font-size: 16px;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--sans);
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ─── HEADER ─────────────────────────────────────── */
+      .site-header {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 4rem 2rem 3.5rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .site-header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 40px,
+          rgba(255, 255, 255, 0.015) 40px,
+          rgba(255, 255, 255, 0.015) 41px
+        );
+      }
+      .header-label {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+        border: 1px solid rgba(184, 134, 42, 0.4);
+        padding: 5px 16px;
+        border-radius: 2px;
+        margin-bottom: 1.5rem;
+      }
+      .site-header h1 {
+        font-family: var(--serif);
+        font-size: clamp(2.2rem, 5vw, 3.8rem);
+        line-height: 1.15;
+        color: var(--paper);
+        margin-bottom: 1rem;
+        max-width: 720px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .site-header h1 em {
+        font-style: italic;
+        color: rgba(250, 248, 244, 0.6);
+      }
+      .header-meta {
+        font-size: 14px;
+        color: rgba(250, 248, 244, 0.55);
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+      }
+      .header-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .header-meta span::before {
+        content: "";
+        display: inline-block;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+
+      /* ─── STATS BAR ───────────────────────────────────── */
+      .stats-bar {
+        background: var(--accent);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        text-align: center;
+      }
+      .stat-item {
+        padding: 1.25rem 1rem;
+        border-right: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .stat-item:last-child {
+        border-right: none;
+      }
+      .stat-num {
+        font-family: var(--serif);
+        font-size: 2rem;
+        color: #fff;
+        line-height: 1;
+      }
+      .stat-lbl {
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.65);
+        margin-top: 3px;
+      }
+
+      /* ─── LAYOUT ──────────────────────────────────────── */
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      /* ─── SECTION TITLES ──────────────────────────────── */
+      .section-intro {
+        padding: 4rem 0 3rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-tag {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        display: block;
+        margin-bottom: 0.75rem;
+      }
+      .section-intro h2 {
+        font-family: var(--serif);
+        font-size: clamp(1.7rem, 3vw, 2.4rem);
+        color: var(--ink);
+        line-height: 1.2;
+        max-width: 580px;
+      }
+      .section-intro p {
+        font-size: 15px;
+        color: var(--ink-soft);
+        max-width: 540px;
+        margin-top: 0.75rem;
+        line-height: 1.7;
+      }
+
+      /* ─── PHASE HEADERS ───────────────────────────────── */
+      .phase-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+        padding: 3rem 0 2rem;
+      }
+      .phase-num {
+        font-family: var(--serif);
+        font-size: 3.5rem;
+        line-height: 1;
+        color: var(--border-strong);
+        flex-shrink: 0;
+        width: 56px;
+        padding-top: 4px;
+      }
+      .phase-info {
+      }
+      .phase-tag {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .phase-1-color {
+        color: var(--blue);
+      }
+      .phase-2-color {
+        color: var(--teal);
+      }
+      .phase-3-color {
+        color: var(--accent);
+      }
+      .phase-title {
+        font-family: var(--serif);
+        font-size: 1.6rem;
+        color: var(--ink);
+        line-height: 1.2;
+      }
+      .phase-weeks {
+        font-size: 13px;
+        color: var(--ink-muted);
+        margin-top: 3px;
+      }
+
+      /* ─── WEEK CARDS ──────────────────────────────────── */
+      .weeks-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        margin-bottom: 3rem;
+      }
+      .week-card {
+        background: var(--paper-card);
+        padding: 1.5rem;
+        transition: background 0.2s;
+      }
+      .week-card:hover {
+        background: #fdfcfa;
+      }
+      .week-card-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 1rem;
+      }
+      .week-num-badge {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        padding: 3px 10px;
+        border-radius: 2px;
+        flex-shrink: 0;
+      }
+      .w-blue {
+        background: var(--blue-light);
+        color: var(--blue);
+      }
+      .w-teal {
+        background: var(--teal-light);
+        color: var(--teal);
+      }
+      .w-red {
+        background: var(--accent-light);
+        color: var(--accent-dark);
+      }
+      .w-gold {
+        background: var(--gold-light);
+        color: var(--gold);
+      }
+
+      .week-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .week-focus-label {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        margin-bottom: 8px;
+      }
+      .week-tasks {
+        list-style: none;
+      }
+      .week-tasks li {
+        font-size: 13px;
+        color: var(--ink-soft);
+        padding: 4px 0;
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+        line-height: 1.45;
+      }
+      .week-tasks li:last-child {
+        border-bottom: none;
+      }
+      .week-tasks li::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--border-strong);
+        flex-shrink: 0;
+        margin-top: 6px;
+      }
+
+      /* ─── TOPIC COVERAGE TABLE ────────────────────────── */
+      .coverage-section {
+        padding: 3rem 0;
+        border-top: 1px solid var(--border);
+      }
+      .coverage-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 12px;
+        margin-top: 2rem;
+      }
+      .coverage-card {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 1.125rem 1.25rem;
+        background: var(--paper-card);
+      }
+      .cov-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .cov-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .dot-blue {
+        background: var(--blue);
+      }
+      .dot-teal {
+        background: var(--teal);
+      }
+      .dot-red {
+        background: var(--accent);
+      }
+      .dot-gold {
+        background: var(--gold);
+      }
+
+      .cov-topics {
+        font-size: 12px;
+        color: var(--ink-muted);
+        line-height: 1.7;
+      }
+
+      /* ─── DAILY SCHEDULE ──────────────────────────────── */
+      .schedule-section {
+        padding: 3rem 0;
+        border-top: 1px solid var(--border);
+      }
+      .schedule-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1.5rem;
+      }
+      .schedule-table th {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        padding: 10px 16px;
+        text-align: left;
+        border-bottom: 2px solid var(--border-strong);
+        background: var(--paper-warm);
+      }
+      .schedule-table td {
+        padding: 12px 16px;
+        font-size: 14px;
+        color: var(--ink-soft);
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      .schedule-table tr:hover td {
+        background: var(--paper-warm);
+      }
+      .slot-label {
+        font-weight: 600;
+        color: var(--ink);
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      .slot-dur {
+        color: var(--ink-muted);
+        font-size: 12px;
+      }
+      .slot-color-bar {
+        display: inline-block;
+        width: 3px;
+        height: 14px;
+        border-radius: 2px;
+        margin-right: 8px;
+        vertical-align: middle;
+      }
+
+      /* ─── PATTERNS GRID ───────────────────────────────── */
+      .patterns-section {
+        padding: 3rem 0;
+        border-top: 1px solid var(--border);
+      }
+      .patterns-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 8px;
+        margin-top: 1.5rem;
+      }
+      .pattern-pill {
+        font-size: 12px;
+        font-weight: 500;
+        padding: 8px 14px;
+        border: 1px solid var(--border-strong);
+        border-radius: 3px;
+        background: var(--paper-card);
+        color: var(--ink-soft);
+        text-align: center;
+        line-height: 1.4;
+      }
+      .pattern-pill strong {
+        display: block;
+        font-weight: 600;
+        color: var(--ink);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 2px;
+      }
+
+      /* ─── PROJECTS ────────────────────────────────────── */
+      .projects-section {
+        padding: 3rem 0;
+        border-top: 1px solid var(--border);
+      }
+      .project-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+        margin-top: 1.5rem;
+      }
+      .project-card {
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: var(--paper-card);
+      }
+      .project-card-top {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .project-type {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .project-card h3 {
+        font-family: var(--serif);
+        font-size: 1.25rem;
+        color: var(--ink);
+      }
+      .project-card-body {
+        padding: 1.25rem 1.5rem;
+      }
+      .project-meta {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .meta-chip {
+        font-size: 11px;
+        font-weight: 500;
+        padding: 3px 9px;
+        border-radius: 2px;
+        border: 1px solid var(--border);
+        background: var(--paper-warm);
+        color: var(--ink-soft);
+      }
+      .project-items {
+        list-style: none;
+      }
+      .project-items li {
+        font-size: 13px;
+        color: var(--ink-soft);
+        padding: 4px 0;
+        padding-left: 14px;
+        position: relative;
+      }
+      .project-items li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--ink-muted);
+        font-size: 11px;
+        top: 5px;
+      }
+      .project-resume {
+        margin-top: 12px;
+        padding: 10px 12px;
+        background: var(--paper-warm);
+        border-radius: var(--radius);
+        font-size: 12px;
+        color: var(--ink-muted);
+        font-style: italic;
+        border-left: 3px solid var(--gold);
+      }
+      .project-resume strong {
+        color: var(--ink);
+        font-style: normal;
+        font-size: 11px;
+        display: block;
+        margin-bottom: 3px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      /* ─── STRATEGY SECTION ────────────────────────────── */
+      .strategy-section {
+        padding: 3rem 0;
+        border-top: 1px solid var(--border);
+      }
+      .strategy-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 16px;
+        margin-top: 1.5rem;
+      }
+      .strategy-card {
+        padding: 1.25rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--paper-card);
+      }
+      .strategy-card h4 {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .strategy-num {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        font-size: 11px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .strategy-card ul {
+        list-style: none;
+      }
+      .strategy-card li {
+        font-size: 13px;
+        color: var(--ink-soft);
+        padding: 3px 0 3px 12px;
+        position: relative;
+        line-height: 1.5;
+      }
+      .strategy-card li::before {
+        content: "·";
+        position: absolute;
+        left: 2px;
+        color: var(--ink-muted);
+      }
+
+      /* ─── CHECKPOINTS ─────────────────────────────────── */
+      .checkpoints-section {
+        padding: 3rem 0;
+        border-top: 1px solid var(--border);
+      }
+      .checkpoint-row {
+        display: flex;
+        gap: 0;
+        margin-top: 1.5rem;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+      .checkpoint {
+        flex: 1;
+        padding: 1.25rem;
+        border-right: 1px solid var(--border);
+        background: var(--paper-card);
+      }
+      .checkpoint:last-child {
+        border-right: none;
+      }
+      .cp-week {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        margin-bottom: 6px;
+      }
+      .cp-title {
+        font-family: var(--serif);
+        font-size: 1.1rem;
+        color: var(--ink);
+        margin-bottom: 10px;
+      }
+      .cp-list {
+        list-style: none;
+      }
+      .cp-list li {
+        font-size: 12px;
+        color: var(--ink-soft);
+        padding: 3px 0;
+        display: flex;
+        gap: 6px;
+        align-items: flex-start;
+      }
+      .cp-check {
+        color: var(--teal);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* ─── FOOTER ──────────────────────────────────────── */
+      .site-footer {
+        background: var(--ink);
+        color: rgba(250, 248, 244, 0.5);
+        padding: 3rem 2rem;
+        text-align: center;
+        margin-top: 4rem;
+      }
+      .site-footer p {
+        font-size: 13px;
+        line-height: 1.7;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .site-footer strong {
+        color: rgba(250, 248, 244, 0.8);
+      }
+
+      /* ─── PRINT ───────────────────────────────────────── */
+      @media print {
+        .site-header {
+          padding: 2rem;
+        }
+        .week-card:hover {
+          background: white;
+        }
+        body {
+          font-size: 13px;
+        }
+      }
+
+      /* ─── MOBILE ──────────────────────────────────────── */
+      @media (max-width: 600px) {
+        .checkpoint-row {
+          flex-direction: column;
+        }
+        .checkpoint {
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+        }
+        .checkpoint:last-child {
+          border-bottom: none;
+        }
+        .schedule-table {
+          font-size: 13px;
+        }
+        .schedule-table th,
+        .schedule-table td {
+          padding: 8px 10px;
+        }
+        .phase-header {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+        .phase-num {
+          font-size: 2rem;
+          width: auto;
+        }
+      }
+
+      /* ─── ENTRY ANIMATION ─────────────────────────────── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .site-header > * {
+        animation: fadeUp 0.6s ease both;
+      }
+      .site-header > *:nth-child(1) {
+        animation-delay: 0.05s;
+      }
+      .site-header > *:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .site-header > *:nth-child(3) {
+        animation-delay: 0.25s;
+      }
+      .site-header > *:nth-child(4) {
+        animation-delay: 0.35s;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ─── HEADER ─────────────────────────────────────── -->
+    <header class="site-header">
+      <span class="header-label"
+        >Placement Prep Guide · Engineering Student</span
+      >
+      <h1>8-Week Internship<br /><em>Preparation Roadmap</em></h1>
+      <div class="header-meta">
+        <span>2–3 hours daily</span>
+        <span>SDE &amp; AI Internships</span>
+        <span>OA + Interview Ready</span>
+        <span>Zero prior internship experience</span>
+      </div>
+    </header>
+
+    <!-- ─── STATS ──────────────────────────────────────── -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-num">8</div>
+        <div class="stat-lbl">Weeks</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">120+</div>
+        <div class="stat-lbl">Problems</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-lbl">CS Subjects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2</div>
+        <div class="stat-lbl">Projects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8</div>
+        <div class="stat-lbl">Mock OAs</div>
+      </div>
+    </div>
+
+    <!-- ─── MAIN ───────────────────────────────────────── -->
+    <main class="container">
+      <!-- Overview -->
+      <div class="section-intro">
+        <span class="section-tag">The plan</span>
+        <h2>Realistic. Disciplined. Internship-focused.</h2>
+        <p>
+          This roadmap is built for a second-year engineering student with a 5.6
+          CGPA, 2–3 hours daily, and 8 weeks before internship season. Every
+          task is chosen for maximum ROI. No padding, no fluff.
+        </p>
+      </div>
+
+      <!-- ──────────── PHASE 1 ──────────── -->
+      <div class="phase-header">
+        <div class="phase-num">I</div>
+        <div class="phase-info">
+          <div class="phase-tag phase-1-color">Phase 1</div>
+          <div class="phase-title">Foundation Reset</div>
+          <div class="phase-weeks">
+            Weeks 1 – 3 &nbsp;·&nbsp; Revise all prior DSA topics · OOPs + SQL
+            basics · Python start
+          </div>
+        </div>
+      </div>
+
+      <div class="weeks-grid">
+        <div class="week-card">
+          <div class="week-card-head">
+            <span class="week-num-badge w-blue">Week 1</span>
+            <span class="week-title">DSA Rust-Off</span>
+          </div>
+          <div class="week-focus-label">DSA · OOPs · Python · SQL</div>
+          <ul class="week-tasks">
+            <li>
+              Arrays: Two Sum, Best Time to Buy &amp; Sell Stock, Contains
+              Duplicate
+            </li>
+            <li>
+              Strings: Valid Anagram, Reverse String, Longest Common Prefix
+            </li>
+            <li>
+              Two pointers: Valid Palindrome, Squares of Sorted Array, 3Sum
+            </li>
+            <li>
+              OOPs Day 1–3: Class/Object, Inheritance, Polymorphism, Abstraction
+            </li>
+            <li>SQL Day 1–2: SELECT, WHERE, INNER/LEFT JOIN basics</li>
+            <li>Python: Variables, loops, functions, lists, dicts, file I/O</li>
+            <li>Build: Word frequency CLI tool. Push to GitHub.</li>
+            <li>Saturday: Mock OA — 60 min, 2 problems timed</li>
+          </ul>
+        </div>
+
+        <div class="week-card">
+          <div class="week-card-head">
+            <span class="week-num-badge w-blue">Week 2</span>
+            <span class="week-title">Patterns Locked In</span>
+          </div>
+          <div class="week-focus-label">DSA · DBMS · SQL · Python</div>
+          <ul class="week-tasks">
+            <li>
+              Sliding window: Max Average Subarray I, Longest Substring Without
+              Repeating Chars (LC #3)
+            </li>
+            <li>
+              Binary search: LC #704, #35, Find Minimum in Rotated Sorted Array
+              (LC #153)
+            </li>
+            <li>
+              Bit manipulation: Number of 1 Bits, Single Number, Power of Two
+            </li>
+            <li>
+              DBMS: ACID properties, Normalization 1NF–3NF, Indexing basics
+            </li>
+            <li>SQL: GROUP BY, HAVING, COUNT/SUM/AVG aggregations</li>
+            <li>Python: List comprehensions, dictionaries, NumPy basics</li>
+            <li>Start portfolio HTML skeleton — deploy on GitHub Pages</li>
+            <li>Saturday: Mock OA — 2 problems, 60 min</li>
+          </ul>
+        </div>
+
+        <div class="week-card">
+          <div class="week-card-head">
+            <span class="week-num-badge w-blue">Week 3</span>
+            <span class="week-title">Hashing + Revision</span>
+          </div>
+          <div class="week-focus-label">DSA · OS · SQL · Portfolio</div>
+          <ul class="week-tasks">
+            <li>
+              Hashing: Two Sum (HashMap), Group Anagrams, Top K Frequent
+              Elements
+            </li>
+            <li>Prefix sum: Running Sum of 1D Array, Subarray Sum Equals K</li>
+            <li>Kadane's algorithm: Maximum Subarray (LC #53)</li>
+            <li>
+              OS basics: Process vs Thread, Deadlock, CPU Scheduling, Paging
+            </li>
+            <li>SQL: Subqueries, correlated subqueries, CASE WHEN THEN END</li>
+            <li>
+              Python: Pandas basics — DataFrame, read_csv, groupby, dropna
+            </li>
+            <li>
+              Portfolio: Add projects section, skills section, contact. Deploy.
+            </li>
+            <li>Saturday: Full revision of Weeks 1–2 weak topics + Mock OA</li>
+          </ul>
+        </div>
+      </div>
+      <!-- /phase 1 -->
+
+      <!-- ──────────── PHASE 2 ──────────── -->
+      <div class="phase-header">
+        <div class="phase-num">II</div>
+        <div class="phase-info">
+          <div class="phase-tag phase-2-color">Phase 2</div>
+          <div class="phase-title">Core Build-Up</div>
+          <div class="phase-weeks">
+            Weeks 4 – 6 &nbsp;·&nbsp; New DSA topics · CN + SQL window functions
+            · AI project starts
+          </div>
+        </div>
+      </div>
+
+      <div class="weeks-grid">
+        <div class="week-card">
+          <div class="week-card-head">
+            <span class="week-num-badge w-teal">Week 4</span>
+            <span class="week-title">Stacks &amp; Queues</span>
+          </div>
+          <div class="week-focus-label">DSA · CN · SQL · AI project</div>
+          <ul class="week-tasks">
+            <li>
+              Stacks: Valid Parentheses, Min Stack, Daily Temperatures, Next
+              Greater Element
+            </li>
+            <li>
+              Queues: Implement Queue using Stacks, Number of Recent Calls
+            </li>
+            <li>
+              Monotonic stack: Largest Rectangle in Histogram (understand
+              pattern)
+            </li>
+            <li>
+              Computer Networks: HTTP/HTTPS, TCP/UDP, DNS, OSI model (layer
+              names)
+            </li>
+            <li>
+              SQL: Window functions — ROW_NUMBER(), RANK(), DENSE_RANK()
+              OVER(PARTITION BY)
+            </li>
+            <li>
+              AI project: Set up Python Flask. Call OpenAI/Gemini API. Print
+              response.
+            </li>
+            <li>Saturday: Mock OA — focus on stack problems</li>
+          </ul>
+        </div>
+
+        <div class="week-card">
+          <div class="week-card-head">
+            <span class="week-num-badge w-teal">Week 5</span>
+            <span class="week-title">Linked Lists</span>
+          </div>
+          <div class="week-focus-label">DSA · SQL · ML basics · AI project</div>
+          <ul class="week-tasks">
+            <li>
+              Linked List: Reverse Linked List, Merge Two Sorted Lists, Linked
+              List Cycle (fast &amp; slow pointer)
+            </li>
+            <li>Middle of Linked List, Remove Nth Node From End</li>
+            <li>SQL: WITH clause (CTEs), window function practice problems</li>
+            <li>
+              ML basics: What is supervised learning, train/test split,
+              accuracy, confusion matrix
+            </li>
+            <li>
+              sklearn: Linear regression on a dataset. Understand fit() and
+              predict().
+            </li>
+            <li>
+              AI project: Build chat UI in HTML/CSS. Connect to backend. Test
+              end-to-end.
+            </li>
+            <li>
+              Saturday: Mock OA — mixed topics (sliding window + linked list)
+            </li>
+          </ul>
+        </div>
+
+        <div class="week-card">
+          <div class="week-card-head">
+            <span class="week-num-badge w-teal">Week 6</span>
+            <span class="week-title">Trees + Apply Start</span>
+          </div>
+          <div class="week-focus-label">DSA · Review · Project · Apply</div>
+          <ul class="week-tasks">
+            <li>
+              Trees: Maximum Depth of Binary Tree, Invert Binary Tree, Symmetric
+              Tree
+            </li>
+            <li>BFS: Level Order Traversal, Minimum Depth</li>
+            <li>DFS: Path Sum, Same Tree, Diameter of Binary Tree</li>
+            <li>
+              SQL: Full revision — write 5 complex queries from scratch without
+              hints
+            </li>
+            <li>
+              AI project: Add PDF upload feature. Deploy to Render (free tier).
+              Share URL.
+            </li>
+            <li>
+              Begin applying: Internshala, AngelList, LinkedIn Easy Apply
+              (5/week)
+            </li>
+            <li>Saturday: Mock OA — tree problems + mixed</li>
+          </ul>
+        </div>
+      </div>
+      <!-- /phase 2 -->
+
+      <!-- ──────────── PHASE 3 ──────────── -->
+      <div class="phase-header">
+        <div class="phase-num">III</div>
+        <div class="phase-info">
+          <div class="phase-tag phase-3-color">Phase 3</div>
+          <div class="phase-title">OA Simulation &amp; Polish</div>
+          <div class="phase-weeks">
+            Weeks 7 – 8 &nbsp;·&nbsp; Mock OAs · DP basics · Interview prep ·
+            Apply aggressively
+          </div>
+        </div>
+      </div>
+
+      <div class="weeks-grid">
+        <div class="week-card">
+          <div class="week-card-head">
+            <span class="week-num-badge w-red">Week 7</span>
+            <span class="week-title">Greedy + DP Basics</span>
+          </div>
+          <div class="week-focus-label">DSA · Interview prep · Apply</div>
+          <ul class="week-tasks">
+            <li>
+              Greedy: Jump Game, Meeting Rooms, Assign Cookies, Non-overlapping
+              Intervals
+            </li>
+            <li>
+              DP easy: Climbing Stairs, House Robber, Coin Change (memoization
+              approach)
+            </li>
+            <li>
+              DP medium: Longest Common Subsequence (understand, not memorize)
+            </li>
+            <li>
+              Interview prep: "Tell me about yourself" answer. Project
+              explanation (2 min). OOPs interview Q&amp;A.
+            </li>
+            <li>
+              HR questions: Strengths/weaknesses, why this company, where do you
+              see yourself
+            </li>
+            <li>Apply: 10 off-campus applications this week</li>
+            <li>Saturday: Full 90-min mock OA (3 problems, timed, no hints)</li>
+          </ul>
+        </div>
+
+        <div class="week-card">
+          <div class="week-card-head">
+            <span class="week-num-badge w-red">Week 8</span>
+            <span class="week-title">Final Polish</span>
+          </div>
+          <div class="week-focus-label">
+            Revision · Mock interviews · Apply hard
+          </div>
+          <ul class="week-tasks">
+            <li>
+              Graph basics: Number of Islands (BFS), Clone Graph, Course
+              Schedule (DFS)
+            </li>
+            <li>
+              Blind 75 lite — solve remaining must-do problems (fill any gaps)
+            </li>
+            <li>
+              Full revision: Every weak topic from Weeks 1–7, prioritized by OA
+              frequency
+            </li>
+            <li>
+              Mock interviews: 2 technical, 1 HR (with a friend or record
+              yourself)
+            </li>
+            <li>
+              Resume final check: GitHub links active, all projects deployed,
+              clean one-pager
+            </li>
+            <li>
+              LinkedIn: Connect with 50+ people in your domain. Request 2
+              referrals.
+            </li>
+            <li>Apply: 15+ applications. Cold email 5 startup CTOs.</li>
+          </ul>
+        </div>
+      </div>
+      <!-- /phase 3 -->
+
+      <!-- ─── DAILY SCHEDULE ─────────────────────────────── -->
+      <div class="schedule-section">
+        <span class="section-tag">Daily structure</span>
+        <h2
+          style="
+            font-family: var(--serif);
+            font-size: 1.7rem;
+            margin-top: 0.25rem;
+          "
+        >
+          2.5 Hours, Every Day
+        </h2>
+        <p style="font-size: 14px; color: var(--ink-muted); margin-top: 0.5rem">
+          Four slots. Non-negotiable order. Adjust duration slightly on hard
+          days, never skip a slot entirely.
+        </p>
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Slot</th>
+              <th>Duration</th>
+              <th>Focus</th>
+              <th>What to do</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="slot-color-bar" style="background: #1e4d8c"></span
+                ><span class="slot-label">DSA</span>
+              </td>
+              <td><span class="slot-dur">60 min</span></td>
+              <td>LeetCode problems</td>
+              <td>
+                1 new problem + 1 revision. Write time/space complexity every
+                time. No skipping.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="slot-color-bar" style="background: #1a6b5a"></span
+                ><span class="slot-label">CS Fundamentals</span>
+              </td>
+              <td><span class="slot-dur">40 min</span></td>
+              <td>Theory + SQL</td>
+              <td>
+                Mon/Wed/Fri = OOPs/DBMS/OS/CN notes. Tue/Thu = SQL practice
+                problems on LeetCode.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="slot-color-bar" style="background: #c84b2f"></span
+                ><span class="slot-label">Project / AI</span>
+              </td>
+              <td><span class="slot-dur">30 min</span></td>
+              <td>Build something</td>
+              <td>
+                Weeks 1–3: Python learning. Weeks 4–8: Daily increments on AI
+                chatbot project.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="slot-color-bar" style="background: #b8862a"></span
+                ><span class="slot-label">Review + Plan</span>
+              </td>
+              <td><span class="slot-dur">20 min</span></td>
+              <td>Reflect &amp; prep</td>
+              <td>
+                Write what you learned. What's still unclear. Tomorrow's 3 exact
+                tasks (problem numbers).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size: 13px; color: var(--ink-muted); margin-top: 12px">
+          <strong style="color: var(--ink)">Weekends:</strong> Saturday = 60-min
+          mock OA + weak area revision + project work. Sunday = Light day: 1
+          concept video, LinkedIn/GitHub update, apply to 2–3 internships.
+        </p>
+      </div>
+
+      <!-- ─── DSA PATTERNS ───────────────────────────────── -->
+      <div class="patterns-section">
+        <span class="section-tag">DSA · High ROI patterns</span>
+        <h2
+          style="
+            font-family: var(--serif);
+            font-size: 1.7rem;
+            margin-top: 0.25rem;
+          "
+        >
+          Must-Know OA Patterns
+        </h2>
+        <p style="font-size: 14px; color: var(--ink-muted); margin-top: 0.5rem">
+          These 12 patterns cover 80%+ of internship OA problems. Master the
+          trigger condition for each — knowing when to apply a pattern is more
+          valuable than memorizing code.
+        </p>
+        <div class="patterns-grid">
+          <div class="pattern-pill">
+            <strong>Sliding Window</strong>Subarray with constraint
+          </div>
+          <div class="pattern-pill">
+            <strong>Two Pointers</strong>Sorted array pair/triplet
+          </div>
+          <div class="pattern-pill">
+            <strong>HashMap Frequency</strong>Count / anagram / duplicates
+          </div>
+          <div class="pattern-pill">
+            <strong>Prefix Sum</strong>Subarray sum queries
+          </div>
+          <div class="pattern-pill">
+            <strong>Binary Search</strong>Sorted + find position
+          </div>
+          <div class="pattern-pill">
+            <strong>Monotonic Stack</strong>Next greater / smaller
+          </div>
+          <div class="pattern-pill">
+            <strong>Fast &amp; Slow Pointer</strong>Cycle detection
+          </div>
+          <div class="pattern-pill">
+            <strong>BFS Level Order</strong>Shortest path, levels
+          </div>
+          <div class="pattern-pill">
+            <strong>DFS Backtracking</strong>Paths, combinations
+          </div>
+          <div class="pattern-pill">
+            <strong>Kadane's Algorithm</strong>Max subarray sum
+          </div>
+          <div class="pattern-pill">
+            <strong>DP Memoization</strong>Overlapping subproblems
+          </div>
+          <div class="pattern-pill">
+            <strong>Merge Intervals</strong>Overlapping ranges
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── TOPIC COVERAGE ─────────────────────────────── -->
+      <div class="coverage-section">
+        <span class="section-tag">Coverage map</span>
+        <h2
+          style="
+            font-family: var(--serif);
+            font-size: 1.7rem;
+            margin-top: 0.25rem;
+          "
+        >
+          What You'll Cover
+        </h2>
+        <div class="coverage-grid">
+          <div class="coverage-card">
+            <div class="cov-title">
+              <span class="cov-dot dot-blue"></span>DSA Topics
+            </div>
+            <div class="cov-topics">
+              Arrays · Strings · Two Pointers · Sliding Window · Binary Search ·
+              Bit Manipulation · Hashing · Stacks · Queues · Linked Lists ·
+              Trees (BFS/DFS) · Greedy · DP basics · Graphs intro
+            </div>
+          </div>
+          <div class="coverage-card">
+            <div class="cov-title">
+              <span class="cov-dot dot-teal"></span>CS Fundamentals
+            </div>
+            <div class="cov-topics">
+              OOPs (4 pillars) · DBMS (ACID, Normalization, Indexing) ·
+              Operating Systems (Process, Thread, Deadlock, Paging) · Computer
+              Networks (HTTP, TCP/UDP, DNS, OSI)
+            </div>
+          </div>
+          <div class="coverage-card">
+            <div class="cov-title">
+              <span class="cov-dot dot-red"></span>SQL
+            </div>
+            <div class="cov-topics">
+              SELECT · WHERE · ORDER BY · JOINS (INNER, LEFT, RIGHT, SELF) ·
+              GROUP BY · HAVING · Aggregations · Subqueries · CASE WHEN · CTE
+              (WITH) · Window Functions (ROW_NUMBER, RANK, DENSE_RANK)
+            </div>
+          </div>
+          <div class="coverage-card">
+            <div class="cov-title">
+              <span class="cov-dot dot-gold"></span>AI &amp; Python
+            </div>
+            <div class="cov-topics">
+              Python fundamentals · NumPy · Pandas · sklearn basics ·
+              OpenAI/Gemini API · Flask backend · REST API calls · Jupyter
+              notebooks · Prompt engineering basics
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── PROJECTS ───────────────────────────────────── -->
+      <div class="projects-section">
+        <span class="section-tag">Projects</span>
+        <h2
+          style="
+            font-family: var(--serif);
+            font-size: 1.7rem;
+            margin-top: 0.25rem;
+          "
+        >
+          Two Resume-Worthy Projects
+        </h2>
+        <p style="font-size: 14px; color: var(--ink-muted); margin-top: 0.5rem">
+          Both are deployable, explainable in a 2-minute interview answer, and
+          use technologies you already know or are learning in this plan.
+        </p>
+        <div class="project-cards">
+          <div class="project-card">
+            <div class="project-card-top">
+              <div class="project-type" style="color: var(--teal)">
+                AI Internship Project · Weeks 4–6
+              </div>
+              <h3>AI Study Assistant Chatbot</h3>
+            </div>
+            <div class="project-card-body">
+              <div class="project-meta">
+                <span class="meta-chip">Python</span>
+                <span class="meta-chip">Flask</span>
+                <span class="meta-chip">OpenAI API</span>
+                <span class="meta-chip">HTML/CSS/JS</span>
+                <span class="meta-chip">Render (deploy)</span>
+              </div>
+              <ul class="project-items">
+                <li>
+                  Chat interface to ask questions about uploaded PDF notes
+                </li>
+                <li>
+                  Python Flask REST backend with OpenAI/Gemini API integration
+                </li>
+                <li>PDF text extraction + context injection into prompts</li>
+                <li>Deployed live on Render (free tier) — shareable URL</li>
+              </ul>
+              <div class="project-resume">
+                <strong>Resume line</strong>
+                "Built a RAG-based study assistant chatbot using Python, Flask,
+                and OpenAI API that accepts PDF notes as context; deployed on
+                Render."
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-card-top">
+              <div class="project-type" style="color: var(--blue)">
+                Web Dev Project · Weeks 1–3
+              </div>
+              <h3>Personal Portfolio Website</h3>
+            </div>
+            <div class="project-card-body">
+              <div class="project-meta">
+                <span class="meta-chip">HTML</span>
+                <span class="meta-chip">CSS</span>
+                <span class="meta-chip">Vanilla JS</span>
+                <span class="meta-chip">GitHub Pages</span>
+              </div>
+              <ul class="project-items">
+                <li>
+                  Responsive single-page portfolio with projects, skills,
+                  contact
+                </li>
+                <li>
+                  Zero new technologies — built entirely on your existing stack
+                </li>
+                <li>
+                  Live URL on GitHub Pages (deploy in Week 1 even if minimal)
+                </li>
+                <li>
+                  Linked directly in your resume header — visible in every
+                  application
+                </li>
+              </ul>
+              <div class="project-resume">
+                <strong>Resume line</strong>
+                "Designed and deployed a responsive personal portfolio using
+                HTML, CSS, and JavaScript; hosted on GitHub Pages." (Add the
+                live URL.)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── MONTHLY CHECKPOINTS ────────────────────────── -->
+      <div class="checkpoints-section">
+        <span class="section-tag">Progress gates</span>
+        <h2
+          style="
+            font-family: var(--serif);
+            font-size: 1.7rem;
+            margin-top: 0.25rem;
+          "
+        >
+          Monthly Checkpoints
+        </h2>
+        <div class="checkpoint-row">
+          <div class="checkpoint">
+            <div class="cp-week">End of Week 4</div>
+            <div class="cp-title">Month 1</div>
+            <ul class="cp-list">
+              <li><span class="cp-check">✓</span>50+ problems solved</li>
+              <li><span class="cp-check">✓</span>OOPs + DBMS notes done</li>
+              <li><span class="cp-check">✓</span>SQL through aggregations</li>
+              <li><span class="cp-check">✓</span>Portfolio deployed live</li>
+              <li><span class="cp-check">✓</span>Python fluent in basics</li>
+              <li><span class="cp-check">✓</span>4 mock OAs completed</li>
+            </ul>
+          </div>
+          <div class="checkpoint">
+            <div class="cp-week">End of Week 8</div>
+            <div class="cp-title">Month 2</div>
+            <ul class="cp-list">
+              <li><span class="cp-check">✓</span>120+ problems solved</li>
+              <li><span class="cp-check">✓</span>All 5 CS subjects revised</li>
+              <li><span class="cp-check">✓</span>SQL window functions done</li>
+              <li><span class="cp-check">✓</span>Both projects deployed</li>
+              <li><span class="cp-check">✓</span>30+ internships applied</li>
+              <li><span class="cp-check">✓</span>Resume + LinkedIn polished</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── STRATEGY ───────────────────────────────────── -->
+      <div class="strategy-section">
+        <span class="section-tag">Placement strategy</span>
+        <h2
+          style="
+            font-family: var(--serif);
+            font-size: 1.7rem;
+            margin-top: 0.25rem;
+          "
+        >
+          Compensating for Low CGPA
+        </h2>
+        <p
+          style="
+            font-size: 14px;
+            color: var(--ink-muted);
+            margin-top: 0.5rem;
+            max-width: 540px;
+          "
+        >
+          A 5.6 CGPA will block some on-campus portals. Here's how you go around
+          the filter — not through it.
+        </p>
+        <div class="strategy-grid">
+          <div class="strategy-card">
+            <h4><span class="strategy-num">1</span>Apply off-campus</h4>
+            <ul>
+              <li>Internshala — genuine internship leads, no CGPA filters</li>
+              <li>AngelList / Wellfound — startups don't auto-filter</li>
+              <li>LinkedIn Easy Apply (filter: last 24 hrs, internship)</li>
+              <li>Unstop — hackathons lead to Pre-Placement Interviews</li>
+              <li>Target: 5–10 applications per week from Week 6</li>
+            </ul>
+          </div>
+          <div class="strategy-card">
+            <h4><span class="strategy-num">2</span>Resume quick wins</h4>
+            <ul>
+              <li>Add GitHub link + portfolio URL at the top</li>
+              <li>Use Jake's Resume template (clean, ATS-friendly)</li>
+              <li>Remove CGPA from resume if it's below the cutoff</li>
+              <li>Quantify everything: "Built X that does Y using Z"</li>
+              <li>No "Objective" section — it wastes prime real estate</li>
+            </ul>
+          </div>
+          <div class="strategy-card">
+            <h4><span class="strategy-num">3</span>LinkedIn in 30 min</h4>
+            <ul>
+              <li>Professional photo — mandatory, non-negotiable</li>
+              <li>Headline: "CS student · DSA · Python · Web dev"</li>
+              <li>
+                About: 3 sentences — who, what you're building, what you want
+              </li>
+              <li>Add both projects with GitHub/live links</li>
+              <li>Connect with 50+ people in your target domain</li>
+            </ul>
+          </div>
+          <div class="strategy-card">
+            <h4><span class="strategy-num">4</span>GitHub polish</h4>
+            <ul>
+              <li>Pin your 2 best repos at the top of your profile</li>
+              <li>Every repo needs a README: what, how to run, tech stack</li>
+              <li>
+                Commit daily — green activity graph matters to recruiters
+                visually
+              </li>
+              <li>Profile README: 5-line intro + skills + project links</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ─── FOOTER ──────────────────────────────────────── -->
+    <footer class="site-footer">
+      <p>
+        <strong>Consistency over intensity.</strong> 2.5 hours every day for 8
+        weeks is 140 hours of focused preparation. That is enough — if every
+        hour is deliberate. Skip motivation, start the timer.
+      </p>
+      <p style="margin-top: 1rem">
+        8-Week Placement Roadmap · Second-Year Engineering Student · SDE &amp;
+        AI Internships
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>60-Day Placement Prep Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      /* Custom scrollbar for a cleaner look */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f5f5f4;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d6d3d1;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #a8a29e;
+      }
+
+      .chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 300px;
+        max-height: 350px;
+      }
+
+      .fade-in {
+        animation: fadeIn 0.3s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-stone-50 text-stone-800 font-sans antialiased min-h-screen flex flex-col md:flex-row"
+  >
+    <!-- Chosen Palette: Warm Neutrals with Teal Accents (Calm, Focused, Professional) -->
+    <!-- Application Structure Plan: A dashboard layout with sidebar navigation. Chosen to organize the massive amount of information (DSA, Projects, CS Core, HR strategy) into digestible, task-oriented chunks. This prevents cognitive overload for a student who only has 2-3 hours a day, allowing them to focus on one domain at a time. -->
+    <!-- Visualization & Content Choices: 
+         - Doughnut Chart -> Goal: Inform time management -> Interaction: Hover for exact minutes -> Library: Chart.js -> NO SVG/Mermaid used. 
+         - Accordion Lists -> Goal: Organize 8-week schedule -> Interaction: Click to expand/collapse weeks -> Method: Vanilla JS + HTML/Tailwind -> NO SVG/Mermaid used.
+         - Task Checklists -> Goal: Track daily progress -> Interaction: Checkbox toggle -> Method: HTML Inputs + LocalStorage JS -> NO SVG/Mermaid used.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Sidebar Navigation -->
+    <nav
+      class="w-full md:w-64 bg-stone-900 text-stone-100 flex flex-col shadow-xl z-10 sticky top-0 md:h-screen"
+    >
+      <div class="p-6">
+        <h1 class="text-2xl font-bold text-teal-400">InternPrep Hub</h1>
+        <p class="text-xs text-stone-400 mt-2">60 Days | 2.5 Hrs/Day</p>
+      </div>
+      <ul
+        class="flex-grow flex md:flex-col overflow-x-auto md:overflow-x-visible"
+      >
+        <li>
+          <button
+            onclick="switchTab('overview')"
+            class="tab-btn w-full text-left p-4 hover:bg-stone-800 border-l-4 border-teal-500 bg-stone-800 transition-colors whitespace-nowrap"
+          >
+            📊 Overview & Strategy
+          </button>
+        </li>
+        <li>
+          <button
+            onclick="switchTab('schedule')"
+            class="tab-btn w-full text-left p-4 hover:bg-stone-800 border-l-4 border-transparent transition-colors whitespace-nowrap"
+          >
+            📅 8-Week Schedule
+          </button>
+        </li>
+        <li>
+          <button
+            onclick="switchTab('dsa')"
+            class="tab-btn w-full text-left p-4 hover:bg-stone-800 border-l-4 border-transparent transition-colors whitespace-nowrap"
+          >
+            🧠 DSA Roadmap
+          </button>
+        </li>
+        <li>
+          <button
+            onclick="switchTab('projects')"
+            class="tab-btn w-full text-left p-4 hover:bg-stone-800 border-l-4 border-transparent transition-colors whitespace-nowrap"
+          >
+            💻 Projects & Dev
+          </button>
+        </li>
+        <li>
+          <button
+            onclick="switchTab('cs-core')"
+            class="tab-btn w-full text-left p-4 hover:bg-stone-800 border-l-4 border-transparent transition-colors whitespace-nowrap"
+          >
+            📚 CS Core & SQL
+          </button>
+        </li>
+        <li>
+          <button
+            onclick="switchTab('ai-hr')"
+            class="tab-btn w-full text-left p-4 hover:bg-stone-800 border-l-4 border-transparent transition-colors whitespace-nowrap"
+          >
+            🤖 AI & HR Prep
+          </button>
+        </li>
+      </ul>
+      <div class="p-6 text-sm text-stone-500 hidden md:block">
+        Target: SDE / AI / Data Analyst<br />
+        Current CGPA: 5.6 (Needs Off-Campus Focus)
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main
+      class="flex-1 p-4 md:p-8 overflow-y-auto w-full max-w-6xl mx-auto relative"
+    >
+      <!-- 1. OVERVIEW TAB -->
+      <section id="overview" class="tab-content fade-in">
+        <h2 class="text-3xl font-bold mb-2 text-stone-900">
+          Your Brutally Realistic Strategy
+        </h2>
+        <p class="text-lg text-stone-600 mb-8 border-l-4 border-teal-500 pl-4">
+          The Truth: A 5.6 CGPA will get you filtered out of 80% of on-campus
+          drives. You must rely on off-campus applications, strong projects, and
+          cold emailing. We are prioritizing high-ROI skills over deep,
+          time-consuming theory.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div
+            class="bg-white p-6 rounded-xl shadow-sm border border-stone-200"
+          >
+            <h3 class="text-xl font-semibold mb-4 border-b pb-2">
+              Daily Time Allocation (2.5 Hours)
+            </h3>
+            <div class="chart-container">
+              <canvas id="timeAllocationChart"></canvas>
+            </div>
+            <p class="text-sm text-center text-stone-500 mt-4">
+              Consistency > Intensity. Do not burn out. Stick to the pie chart.
+            </p>
+          </div>
+
+          <div class="space-y-6">
+            <div class="bg-teal-50 p-6 rounded-xl border border-teal-100">
+              <h3 class="text-lg font-bold text-teal-800 mb-2">
+                🚀 The "Low CGPA" Compensation Plan
+              </h3>
+              <ul class="list-disc pl-5 space-y-2 text-stone-700">
+                <li>
+                  <strong>GitHub is your new transcript:</strong> Push code
+                  daily. Recruiters checking your GitHub should see a wall of
+                  green commits.
+                </li>
+                <li>
+                  <strong>Resume Focus:</strong> Do NOT put your CGPA on your
+                  resume if it's below 7.0 unless explicitly asked. Focus
+                  entirely on Skills, Projects, and Impact.
+                </li>
+                <li>
+                  <strong>Networking Strategy:</strong> Send 5 LinkedIn
+                  connection requests daily to 2nd/3rd-year analysts or junior
+                  SDEs at target startups. Don't ask for referrals immediately;
+                  ask for advice on their tech stack.
+                </li>
+                <li>
+                  <strong>Apply Smartly:</strong> Target startups on Wellfound
+                  (AngelList), Instahyre, and YCombinator jobs. They care less
+                  about CGPA and more about whether you can build things.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. WEEKLY SCHEDULE TAB -->
+      <section id="schedule" class="tab-content hidden fade-in">
+        <h2 class="text-3xl font-bold mb-2 text-stone-900">
+          8-Week Execution Plan
+        </h2>
+        <p class="text-lg text-stone-600 mb-8">
+          Follow this strictly. If you fall behind, do not try to do 6 hours the
+          next day. Just skip the missed topic and keep moving.
+        </p>
+
+        <div class="space-y-4" id="accordion-container">
+          <!-- JavaScript will populate this -->
+        </div>
+      </section>
+
+      <!-- 3. DSA ROADMAP TAB -->
+      <section id="dsa" class="tab-content hidden fade-in">
+        <h2 class="text-3xl font-bold mb-2 text-stone-900">
+          DSA & Online Assessment Strategy
+        </h2>
+        <p class="text-lg text-stone-600 mb-6">
+          Skip advanced DP and hard Graphs. Focus on arrays, strings, and hash
+          maps—these make up 70% of initial OA questions.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div
+            class="bg-white p-6 rounded-xl shadow-sm border border-stone-200"
+          >
+            <h3 class="text-xl font-bold mb-4 text-teal-700">
+              🔄 Phase 1: Revision (Weeks 1-2)
+            </h3>
+            <p class="text-sm text-stone-500 mb-4">
+              You haven't coded in 4 months. Rebuild muscle memory.
+            </p>
+            <ul class="space-y-3">
+              <li class="flex items-start">
+                <span class="mr-2">✅</span>
+                <div>
+                  <strong>Arrays & Hashing:</strong> Two Sum, Valid Anagram, Top
+                  K Frequent Elements.
+                </div>
+              </li>
+              <li class="flex items-start">
+                <span class="mr-2">✅</span>
+                <div>
+                  <strong>Two Pointers:</strong> Valid Palindrome, 3Sum,
+                  Container With Most Water.
+                </div>
+              </li>
+              <li class="flex items-start">
+                <span class="mr-2">✅</span>
+                <div>
+                  <strong>Sliding Window:</strong> Best Time to Buy/Sell Stock,
+                  Longest Substring Without Repeating.
+                </div>
+              </li>
+              <li class="flex items-start">
+                <span class="mr-2">✅</span>
+                <div>
+                  <strong>Binary Search:</strong> Search in Rotated Sorted
+                  Array, Find Minimum.
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="bg-white p-6 rounded-xl shadow-sm border border-stone-200"
+          >
+            <h3 class="text-xl font-bold mb-4 text-teal-700">
+              🆕 Phase 2: New High-ROI Topics (Weeks 3-5)
+            </h3>
+            <p class="text-sm text-stone-500 mb-4">
+              Must-knows for standard interviews.
+            </p>
+            <ul class="space-y-3">
+              <li class="flex items-start">
+                <span class="mr-2">📌</span>
+                <div>
+                  <strong>Linked Lists:</strong> Reverse LL, Merge Two Sorted
+                  Lists, Detect Cycle.
+                </div>
+              </li>
+              <li class="flex items-start">
+                <span class="mr-2">📌</span>
+                <div>
+                  <strong>Stacks:</strong> Valid Parentheses, Daily
+                  Temperatures.
+                </div>
+              </li>
+              <li class="flex items-start">
+                <span class="mr-2">📌</span>
+                <div>
+                  <strong>Trees (Basic):</strong> Invert Tree, Max Depth, Same
+                  Tree, Level Order Traversal.
+                </div>
+              </li>
+              <li class="flex items-start">
+                <span class="mr-2">📌</span>
+                <div>
+                  <strong>Heaps/Priority Queue:</strong> Kth Largest Element
+                  (Crucial for AI/Data too).
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-stone-900 text-stone-100 p-6 rounded-xl">
+          <h3 class="text-lg font-bold mb-2 text-teal-400">
+            💡 Revision & Mock Strategy
+          </h3>
+          <p class="mb-2">
+            <strong>The 15-Minute Rule:</strong> If you are stuck on a LeetCode
+            Easy/Medium for more than 15 minutes without a single clue, STOP.
+            Look at the solution. Understand the pattern. Code it up yourself.
+            Don't waste 2 hours on one problem.
+          </p>
+          <p>
+            <strong>Mock Tests:</strong> Every Sunday, give a 1-hour virtual
+            contest on LeetCode or take an old OA paper from GeeksForGeeks.
+            Force yourself to code under a timer.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. PROJECTS TAB -->
+      <section id="projects" class="tab-content hidden fade-in">
+        <h2 class="text-3xl font-bold mb-2 text-stone-900">
+          Resume-Worthy Projects
+        </h2>
+        <p class="text-lg text-stone-600 mb-6">
+          Since you know basic Angular, JS, and APIs, we will build 2 solid
+          projects that prove you can actually build software, not just solve
+          algorithms.
+        </p>
+
+        <div class="space-y-6">
+          <!-- Project 1 -->
+          <div
+            class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 border-l-4 border-l-blue-500"
+          >
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-2xl font-bold">
+                1. Web Dev: "Internship Application Tracker"
+              </h3>
+              <span
+                class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded font-bold uppercase"
+                >Angular & APIs</span
+              >
+            </div>
+            <p class="text-stone-600 mb-4">
+              A dashboard where users log jobs they've applied to, status
+              (Applied, Interview, Rejected), and dates.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+              <div>
+                <strong>Tech Stack:</strong> Angular (Frontend), LocalStorage
+                (Data) OR mock a backend with JSON Server (APIs). Tailwind
+                CSS.<br />
+                <strong>Timeline:</strong> Weeks 3-4 (4 hours total).
+              </div>
+              <div>
+                <strong>Resume Bullet:</strong> "Developed a responsive SPA
+                using Angular and Tailwind to track 100+ job applications,
+                utilizing RESTful API concepts for CRUD operations."
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div
+            class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 border-l-4 border-l-purple-500"
+          >
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-2xl font-bold">
+                2. AI/Data Beginner: "Resume ATS Matcher"
+              </h3>
+              <span
+                class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded font-bold uppercase"
+                >Python & AI Basics</span
+              >
+            </div>
+            <p class="text-stone-600 mb-4">
+              A simple Python script that takes a Job Description text and a
+              Resume text, and calculates a "Match Percentage" based on
+              overlapping keywords.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+              <div>
+                <strong>Tech Stack:</strong> Python, NLTK/Spacy (for basic
+                tokenization), Pandas.
+                <em
+                  >Bonus: Use a free Groq or Gemini API to ask "Summarize
+                  missing skills".</em
+                ><br />
+                <strong>Timeline:</strong> Weeks 5-6 (5 hours total).
+              </div>
+              <div>
+                <strong>Resume Bullet:</strong> "Built a Python-based ATS
+                analysis tool utilizing NLP libraries to calculate keyword
+                similarity, aiding in resume optimization against job
+                descriptions."
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CS CORE & SQL TAB -->
+      <section id="cs-core" class="tab-content hidden fade-in">
+        <h2 class="text-3xl font-bold mb-2 text-stone-900">
+          CS Fundamentals & SQL
+        </h2>
+        <p class="text-lg text-stone-600 mb-6">
+          Do not read heavy textbooks. Read interview preparation notes (e.g.,
+          from TakeUForward, GeeksForGeeks, or Javatpoint). You only need the
+          definitions, differences, and practical examples.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <div class="bg-stone-800 text-white p-5 rounded-xl">
+            <h4 class="font-bold text-teal-400 mb-2">
+              🧩 OOPs (Most Important)
+            </h4>
+            <ul class="text-sm space-y-1 list-disc pl-4 text-stone-300">
+              <li>
+                4 Pillars: Abstraction, Encapsulation, Inheritance, Polymorphism
+                (with real-life examples)
+              </li>
+              <li>Interface vs Abstract Class</li>
+              <li>Overloading vs Overriding</li>
+            </ul>
+          </div>
+          <div class="bg-stone-800 text-white p-5 rounded-xl">
+            <h4 class="font-bold text-teal-400 mb-2">💾 DBMS</h4>
+            <ul class="text-sm space-y-1 list-disc pl-4 text-stone-300">
+              <li>ACID Properties</li>
+              <li>Normalization (1NF, 2NF, 3NF, BCNF)</li>
+              <li>Primary vs Foreign Key</li>
+              <li>Indexing basics</li>
+            </ul>
+          </div>
+          <div class="bg-stone-800 text-white p-5 rounded-xl">
+            <h4 class="font-bold text-teal-400 mb-2">⚙️ OS & Networks</h4>
+            <ul class="text-sm space-y-1 list-disc pl-4 text-stone-300">
+              <li>Process vs Thread</li>
+              <li>Deadlock & Mutex</li>
+              <li>OSI Model (Layers)</li>
+              <li>TCP vs UDP, HTTP vs HTTPS</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="text-2xl font-bold mb-4 border-b pb-2">
+          SQL Practice Strategy (Essential for Data/AI)
+        </h3>
+        <p class="mb-4">Practice on LeetCode SQL 50 or HackerRank SQL.</p>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-stone-100 text-stone-700">
+                <th class="p-3 border-b">Concept</th>
+                <th class="p-3 border-b">What to master</th>
+                <th class="p-3 border-b">Importance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-3 border-b font-medium">Basic Retrieval</td>
+                <td class="p-3 border-b text-stone-600">
+                  SELECT, WHERE, LIKE, IN, BETWEEN
+                </td>
+                <td class="p-3 border-b">
+                  <span class="text-green-600 font-bold">High</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-3 border-b font-medium">Aggregations</td>
+                <td class="p-3 border-b text-stone-600">
+                  GROUP BY, HAVING, COUNT, SUM, AVG
+                </td>
+                <td class="p-3 border-b">
+                  <span class="text-red-500 font-bold">CRITICAL</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-3 border-b font-medium">Joins</td>
+                <td class="p-3 border-b text-stone-600">
+                  INNER, LEFT, RIGHT (Understand Venn diagrams)
+                </td>
+                <td class="p-3 border-b">
+                  <span class="text-red-500 font-bold">CRITICAL</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-3 border-b font-medium">Window Functions</td>
+                <td class="p-3 border-b text-stone-600">
+                  ROW_NUMBER(), RANK(), DENSE_RANK()
+                </td>
+                <td class="p-3 border-b">
+                  <span class="text-orange-500 font-bold">Medium</span> (Bonus
+                  points)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. AI & HR PREP TAB -->
+      <section id="ai-hr" class="tab-content hidden fade-in">
+        <h2 class="text-3xl font-bold mb-2 text-stone-900">
+          AI Internship & HR Preparation
+        </h2>
+
+        <div class="mb-8">
+          <h3 class="text-xl font-bold mb-3 text-teal-700">
+            What AI Recruiters Expect from Beginners
+          </h3>
+          <p class="text-stone-600 mb-4">
+            They do not expect you to build ChatGPT from scratch. They expect
+            you to know how to handle data, use basic ML models, and integrate
+            existing AI APIs.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span
+              class="bg-stone-200 px-3 py-1 rounded-full text-sm font-medium"
+              >Python (Must)</span
+            >
+            <span
+              class="bg-stone-200 px-3 py-1 rounded-full text-sm font-medium"
+              >Pandas (Data manipulation)</span
+            >
+            <span
+              class="bg-stone-200 px-3 py-1 rounded-full text-sm font-medium"
+              >NumPy (Arrays)</span
+            >
+            <span
+              class="bg-stone-200 px-3 py-1 rounded-full text-sm font-medium"
+              >Scikit-Learn (Basic models)</span
+            >
+            <span
+              class="bg-stone-200 px-3 py-1 rounded-full text-sm font-medium"
+              >REST APIs (Calling LLMs)</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 mb-8 border-t-4 border-t-teal-500"
+        >
+          <h3 class="text-xl font-bold mb-4">HR & Behavioral Setup</h3>
+          <div class="space-y-4">
+            <div>
+              <strong class="block text-lg text-stone-800"
+                >1. "Tell me about yourself"</strong
+              >
+              <p class="text-stone-600 text-sm mt-1">
+                Formula: Present (2nd yr student) + Past (Skills: Angular,
+                Python, DSA) + Future (Looking for SDE/AI internship to apply
+                skills practically). <em>Do not mention your 5.6 CGPA here.</em>
+              </p>
+            </div>
+            <hr class="border-stone-100" />
+            <div>
+              <strong class="block text-lg text-stone-800"
+                >2. Weaknesses & Low CGPA Handling</strong
+              >
+              <p class="text-stone-600 text-sm mt-1">
+                If asked about CGPA: "In my first semesters, I struggled to
+                balance theoretical coursework with my passion for hands-on
+                development. I realized my mistake, improved my time management,
+                and am now channeling my focus into building concrete projects
+                like my Angular Tracker, while bringing my grades up."
+              </p>
+            </div>
+            <hr class="border-stone-100" />
+            <div>
+              <strong class="block text-lg text-stone-800"
+                >3. Project Explanation Strategy (STAR Method)</strong
+              >
+              <p class="text-stone-600 text-sm mt-1">
+                <strong>S</strong>ituation (Problem), <strong>T</strong>ask
+                (Your goal), <strong>A</strong>ction (Tech stack, what you
+                coded), <strong>R</strong>esult (Impact, deployed link).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Tab Navigation Logic
+      function switchTab(tabId) {
+        // Hide all tabs
+        document.querySelectorAll(".tab-content").forEach((tab) => {
+          tab.classList.add("hidden");
+          tab.classList.remove("fade-in");
+        });
+        // Reset button styles
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.classList.remove("border-teal-500", "bg-stone-800", "text-white");
+          btn.classList.add("border-transparent");
+        });
+
+        // Show selected tab
+        const activeTab = document.getElementById(tabId);
+        activeTab.classList.remove("hidden");
+        // small timeout to trigger animation
+        setTimeout(() => activeTab.classList.add("fade-in"), 10);
+
+        // Highlight button
+        event.currentTarget.classList.remove("border-transparent");
+        event.currentTarget.classList.add(
+          "border-teal-500",
+          "bg-stone-800",
+          "text-white"
+        );
+      }
+
+      // Chart.js Setup: Daily Time Allocation
+      const ctx = document
+        .getElementById("timeAllocationChart")
+        .getContext("2d");
+      new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          labels: [
+            "DSA Practice (1 hr)",
+            "Dev/Projects (1 hr)",
+            "CS Core/SQL/AI (0.5 hr)",
+          ],
+          datasets: [
+            {
+              data: [40, 40, 20],
+              backgroundColor: [
+                "#0d9488", // Teal 600
+                "#3b82f6", // Blue 500
+                "#8b5cf6", // Purple 500
+              ],
+              borderWidth: 0,
+              hoverOffset: 4,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { font: { family: "sans-serif" } },
+            },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  return (
+                    " " +
+                    context.label.split(" (")[0] +
+                    ": " +
+                    context.raw +
+                    "% of time"
+                  );
+                },
+              },
+            },
+          },
+          cutout: "70%",
+        },
+      });
+
+      // 8-Week Schedule Data
+      const scheduleData = [
+        {
+          week: "Week 1",
+          focus: "DSA Revision + Basic SQL",
+          tasks: [
+            "Revise Arrays & Strings (2 Pointers, Sliding Window)",
+            "Set up GitHub profile (Add basic README)",
+            "SQL basics: SELECT, WHERE, GROUP BY",
+          ],
+        },
+        {
+          week: "Week 2",
+          focus: "DSA Revision + OOPs",
+          tasks: [
+            "Revise Binary Search & Bit Manipulation",
+            "Read OOPs principles (Abstraction, Polymorphism)",
+            "Do 10 Easy LeetCode problems",
+          ],
+        },
+        {
+          week: "Week 3",
+          focus: "New DSA + Web Project Start",
+          tasks: [
+            "Learn Linked Lists (Singly, Doubly, Reversal)",
+            "Start Angular Tracker Project (UI layout)",
+            "Read DBMS normalization concepts",
+          ],
+        },
+        {
+          week: "Week 4",
+          focus: "DSA + Finish Web Project",
+          tasks: [
+            "Learn Stacks & Queues",
+            "Finish Angular Tracker (Add LocalStorage logic)",
+            "SQL Practice: JOINS",
+          ],
+        },
+        {
+          week: "Week 5",
+          focus: "Basic Trees + AI Project Start",
+          tasks: [
+            "Learn Basic Trees (Traversals)",
+            "Start Python ATS Resume Matcher script",
+            "OS Basics: Processes vs Threads",
+          ],
+        },
+        {
+          week: "Week 6",
+          focus: "DSA + Finish AI Project",
+          tasks: [
+            "Learn Heaps / Priority Queues",
+            "Finish Python script, learn basic Pandas",
+            "Draft Resume (Focus on these 2 projects)",
+          ],
+        },
+        {
+          week: "Week 7",
+          focus: "Mock Tests & HR Prep",
+          tasks: [
+            "Take 2 Virtual OA mock tests",
+            "Prepare 'Tell me about yourself'",
+            "Networking: Send 30 LinkedIn requests",
+          ],
+        },
+        {
+          week: "Week 8",
+          focus: "Apply & Iterate",
+          tasks: [
+            "Apply to 20+ startups on Wellfound/Instahyre",
+            "Revise SQL & OOPs notes",
+            "Continuous DSA problem solving (Mediums)",
+          ],
+        },
+      ];
+
+      // Populate Accordion
+      const accordionContainer = document.getElementById("accordion-container");
+
+      scheduleData.forEach((data, index) => {
+        const weekDiv = document.createElement("div");
+        weekDiv.className =
+          "border border-stone-200 rounded-lg bg-white overflow-hidden";
+
+        weekDiv.innerHTML = `
+                <button class="w-full text-left px-6 py-4 bg-stone-100 hover:bg-stone-200 flex justify-between items-center font-bold text-stone-800 transition-colors" onclick="toggleAccordion('week-${index}')">
+                    <span>📅 ${
+                      data.week
+                    }: <span class="font-normal text-stone-600">${
+          data.focus
+        }</span></span>
+                    <span id="icon-week-${index}" class="text-stone-400">▼</span>
+                </button>
+                <div id="week-${index}" class="hidden px-6 py-4 border-t border-stone-200">
+                    <ul class="space-y-2">
+                        ${data.tasks
+                          .map(
+                            (task, tIdx) => `
+                            <li class="flex items-center">
+                                <input type="checkbox" id="cb-${index}-${tIdx}" class="mr-3 w-4 h-4 text-teal-600 accent-teal-600 cursor-pointer" onchange="saveProgress('cb-${index}-${tIdx}')">
+                                <label for="cb-${index}-${tIdx}" class="text-stone-700 cursor-pointer select-none">${task}</label>
+                            </li>
+                        `
+                          )
+                          .join("")}
+                    </ul>
+                </div>
+            `;
+        accordionContainer.appendChild(weekDiv);
+      });
+
+      // Accordion Logic
+      function toggleAccordion(id) {
+        const content = document.getElementById(id);
+        const icon = document.getElementById("icon-" + id);
+        if (content.classList.contains("hidden")) {
+          content.classList.remove("hidden");
+          icon.textContent = "▲";
+        } else {
+          content.classList.add("hidden");
+          icon.textContent = "▼";
+        }
+      }
+
+      // Checkbox State Management (Local Storage)
+      function saveProgress(id) {
+        const checkbox = document.getElementById(id);
+        localStorage.setItem(id, checkbox.checked);
+      }
+
+      // Load saved progress on load
+      window.addEventListener("DOMContentLoaded", () => {
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach((cb) => {
+          const saved = localStorage.getItem(cb.id);
+          if (saved === "true") cb.checked = true;
+        });
+      });
+    </script>
+  </body>
+</html>
